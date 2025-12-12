@@ -1,64 +1,55 @@
 # Per Aspera - Event Classes Technical Reference
 
-Cette documentation technique détaille les classes C# derrière chaque événement GameEventType de Per Aspera.
+This technical documentation details the C# classes behind each Per Aspera GameEventType event.
 
-## 📋 Table des Matières
+## 📋 Table of Contents
 
-- [Architecture des Classes d'Événements](#architecture-des-classes-dévénements)
-- [Types de Classes](#types-de-classes)
-- [Mapping Événement → Classe](#mapping-événement--classe)
-- [Structure IL2CPP](#structure-il2cpp)
-- [Usage pour le Modding](#usage-pour-le-modding)
+- [Event Class Architecture](#event-class-architecture)
+- [Class Types](#class-types)
+- [Event → Class Mapping](#event--class-mapping)
+- [IL2CPP Structure](#il2cpp-structure)
+- [Usage for Modding](#usage-for-modding)
 
 ---
 
-## Architecture des Classes d'Événements
+## Event Class Architecture
 
-### Structure de Base
-Tous les événements Per Aspera suivent ce pattern IL2CPP :
+### Basic Structure
+All Per Aspera events follow this IL2CPP pattern:
 
 ```csharp
-// Exemple : GevBuildingBuilt
+// Example: GevBuildingBuilt
 using System;
 using PerAspera.Events;
 
 public static GameEventType GevBuildingBuilt
-{
-    get
-    {
-        throw new NotImplementedException();
-    }
-    set
-    {
-    }
-}
 ```
 
-### Catégories d'Implémentation
+### Implementation Categories
 
-#### 1. **Événements Statiques** (Majorité)
+#### 1. **Static Events** (Majority)
 ```csharp
 public static GameEventType GevEventName
 ```
-- Événements standard utilisés par le système de jeu
-- Accessibles via YAML avec `!gameEventType GevEventName`
+- Standard events used by the game system
+- Accessible via YAML with `!gameEventType GevEventName`
 
-#### 2. **Événements Override** (Spécialisés)
+#### 2. **Override Events** (Specialized)
 ```csharp
 public override GameEventType GevOnClusteringChanged
 ```
-- Événements hérités ou spécialisés
-- Généralement liés à des systèmes spécifiques (Pipes, Electricity)
+- Inherited or specialized events
+- Generally linked to specific systems (Pipes, Electricity)
 
 ---
 
-## Types de Classes
+## Class Types
 
 ### 🏗️ **Building Events Classes**
-Localisées dans les fichiers de bâtiments décompilés.
+Located in decompiled building files.
 
-| Classe Source | Événement | Type |
-|---------------|-----------|------|
+| Source Class | Event | Type |
+|--------------|-------|---------|
 | `GevBuilding.cs` | `GevBuildingAfterChangeBuildingType` | static |
 | `GevBuilding.cs` | `GevBuildingAttacked` | static |
 | `GevBuilding.cs` | `GevBuildingBuilt` | static |
@@ -66,115 +57,115 @@ Localisées dans les fichiers de bâtiments décompilés.
 | `GevBuilding.cs` | `GevBuildingFinishedScrapping` | static |
 
 ### 👥 **Faction Events Classes**
-Gestion des factions et progression.
+Faction management and progression.
 
-| Classe Source | Événement | Type |
-|---------------|-----------|------|
+| Source Class | Event | Type |
+|--------------|-------|---------|
 | `Faction.cs` | `GevFactionAIWaveEnded` | static |
 | `Faction.cs` | `GevFactionTechnologyResearchFinished` | static |
 | `Faction.cs` | `GevFactionKnowledgeUnlocked` | static |
 | `Faction.cs` | `GevFactionSpecialProjectCompleted` | static |
 
 ### 🌍 **Universe Events Classes**
-Événements globaux du système de jeu.
+Global game system events.
 
-| Classe Source | Événement | Type |
-|---------------|-----------|------|
+| Source Class | Event | Type |
+|--------------|-------|---------|
 | `Universe.cs` | `GevUniverseNewGameStarted` | static |
 | `Universe.cs` | `GevUniverseDayPassed` | static |
 | `Universe.cs` | `GevUniverseGameOver` | static |
 | `GevUniverseSwapFaction.cs` | `GevUniverseSwapFaction` | static |
 
 ### 🤖 **Drone Events Classes**
-Gestion des drones de travail et maintenance.
+Work and maintenance drone management.
 
-| Classe Source | Événement | Type |
-|---------------|-----------|------|
+| Source Class | Event | Type |
+|--------------|-------|---------|
 | `drone.cs` | `GevDroneDespawned` | static |
 | `drone.cs` | `GevDroneSpawned` | static |
 | `drone.cs` | `GevDroneStartWorking` | static |
 | `GevMaintenanceDroneStopWorking.cs` | `GevMaintenanceDroneStopWorking` | static |
 
 ### 🛣️ **Infrastructure Classes**
-Routes, pipes, électricité.
-
-| Classe Source | Événement | Type |
-|---------------|-----------|------|
+Roads, pipes, electricity.
+  
+| Source Class | Event | Type |
+|--------------|-------|---------|
 | `GevWayChanged.cs` | `GevWayChanged` | static |
 | `aGevWayChanged.cs` | `GevWayChanged` | static |
 | `Electricicy.cs` | `GevOnClusteringChanged` | **override** |
 | `PipeGevOnClusteringChanged.cs` | `GevOnClusteringChanged` | **override** |
 
 ### 🌡️ **Environment Classes**
-Planète, climat, terraforming.
+Planet, climate, terraforming.
 
-| Classe Source | Événement | Type |
-|---------------|-----------|------|
+| Source Class | Event | Type |
+|--------------|-------|---------|
 | `GevPlanetTemperatureChanged.cs` | `GevPlanetTemperatureChanged` | static |
 | `Planet.cs` | `GevPlanetPressureChanged` | static |
 | `Planet.cs` | `GevPlanetO2PressureChanged` | static |
 
 ### 🚂 **Transport Classes**
-Systèmes de transport spécialisés.
+Specialized transport systems.
 
-| Classe Source | Événement | Type |
-|---------------|-----------|------|
+| Source Class | Event | Type |
+|--------------|-------|---------|
 | `GevRailedCarrierDespawned.cs` | `GevRailedCarrierDespawned` | static |
 | `Transport.cs` | `GevRailedCarrierSpawned` | static |
 | `GevZeppelinSpawned.cs` | `GevZeppelinSpawned` | static |
 
 ### ⚔️ **Combat Classes**
-Essaims, combat, dégâts.
+Swarms, combat, damage.
 
-| Classe Source | Événement | Type |
-|---------------|-----------|------|
+| Source Class | Event | Type |
+|--------------|-------|---------|
 | `GevSwarmDespawned.cs` | `GevSwarmDespawned` | static |
 | `Combat.cs` | `GevSwarmSpawned` | static |
 | `GevMilitaryInflictDamage.cs` | `GevMilitaryInflictDamage` | static |
 
 ---
 
-## Structure IL2CPP
+## IL2CPP Structure
 
-### Caractéristiques Techniques
+### Technical Characteristics
 
-#### Import Standards
+#### Standard Imports
 ```csharp
 using System;
 using PerAspera.Events;          // Core event system
-using Il2CppInterop.Common.Attributes;  // Pour certains override
+using Il2CppInterop.Common.Attributes;  // For some overrides
 ```
 
-#### Pattern NotImplementedException
+#### NotImplementedException Pattern
 ```csharp
 get
 {
     throw new NotImplementedException();
 }
 ```
-- **Tous** les événements utilisent ce pattern
-- Les implémentations réelles sont dans le code natif IL2CPP
-- Les classes décompilées sont des **stubs** pour l'interopérabilité
+- **All** events use this pattern
+- Real implementations are in native IL2CPP code
+- Decompiled classes are **stubs** for interoperability
 
-#### Attributs IL2CPP Avancés
+#### Advanced IL2CPP Attributes
 ```csharp
 [CallerCount(0)]
 [CachedScanResults(RefRangeStart = 0, RefRangeEnd = 0, 
                    XrefRangeStart = 664787, XrefRangeEnd = 664791, 
                    MetadataInitTokenRva = 0L, MetadataInitFlagRva = 0L)]
 ```
-- Métadonnées de décompilation IL2CPP
-- Indiquent les références et optimisations
+- IL2CPP decompilation metadata
+- Indicate references and optimizations
 
 ---
 
-## Usage pour le Modding
+## Usage for Modding
 
-### 1. **Référencement YAML**
+### 1. **YAML Referencing**
 ```yaml
-# Dans rule-patch.yaml
+# In rule-patch.yaml
 rules:
-  - eventType: !gameEventType GevBuildingBuilt  # ← Nom exact de la classe
+  - eventType: !gameEventType GevBuildingBuilt  # ← Exact class name
     domain: !domain Player
     effects:
       - !effects-set-blackboard-number
@@ -182,28 +173,28 @@ rules:
         value: "increment"
 ```
 
-### 2. **Validation des Événements**
-Vérifiez que l'événement existe en cherchant :
-- Fichier source dans `gev/`
+### 2. **Event Validation**
+Verify the event exists by checking:
+- Source file in `gev/`
 - Type `static` vs `override`
-- Catégorie appropriée
+- Appropriate category
 
 ### 3. **BepInEx C# Hooking**
 ```csharp
-// Pour hooker un événement en C#
+// To hook an event in C#
 [HarmonyPatch(typeof(GameEventBus), "TriggerEvent")]
 public static void Prefix(GameEventType eventType, ref GameEventData data)
 {
     if (eventType == GevBuildingBuilt)
     {
-        // Votre logique ici
+        // Your logic here
     }
 }
 ```
 
-### 4. **Debugging des Événements**
+### 4. **Event Debugging**
 ```csharp
-// Logger tous les événements
+// Log all events
 public static void LogAllEvents(GameEventType eventType, GameEventData data)
 {
     Debug.Log($"Event: {eventType.GetType().Name} | Data: {data}");
@@ -242,22 +233,22 @@ Ces événements ont des implémentations spécialisées :
 
 ---
 
-## 💡 Conseils pour les Modders
+## 💡 Tips for Modders
 
-### ✅ **Bonnes Pratiques**
-1. **Utilisez les noms exacts** des classes pour `!gameEventType`
-2. **Préférez les événements static** aux override
-3. **Testez d'abord** avec des événements simples comme `GevUniverseDayPassed`
-4. **Consultez les logs** BepInEx pour valider les déclenchements
+### ✅ **Best Practices**
+1. **Use exact names** of classes for `!gameEventType`
+2. **Prefer static events** over overrides
+3. **Test first** with simple events like `GevUniverseDayPassed`
+4. **Check BepInEx logs** to validate triggers
 
-### ❌ **Évitez**
-1. Les événements `Internal*` (système interne)
-2. Les override complexes sans comprendre le contexte
-3. Les événements sans documentation claire
+### ❌ **Avoid**
+1. `Internal*` events (internal system)
+2. Complex overrides without understanding context
+3. Events without clear documentation
 
 ### 🔧 **Debug & Validation**
 ```yaml
-# Test basique dans rule-patch.yaml
+# Basic test in rule-patch.yaml
 rules:
   - eventType: !gameEventType GevUniverseDayPassed
     domain: !domain Player
@@ -266,13 +257,13 @@ rules:
         message: "Event GevUniverseDayPassed triggered successfully!"
 ```
 
-Cette référence technique vous permet de comprendre l'architecture sous-jacente des événements Per Aspera et d'optimiser vos mods YAML et C#.
+This technical reference allows you to understand the underlying architecture of Per Aspera events and optimize your YAML and C# mods.
 
 ---
 
-## 📚 Ressources Complémentaires
+## 📚 Additional Resources
 
-- [Events Reference](Per-Aspera-Events-Reference.md) - Guide utilisateur des événements
-- [YAML Modding Guide](YAML-Modding-Guide.md) - Syntaxe et exemples YAML
-- [BepInEx Guide](BepInEx-Modding-Guide.md) - Modding C# avancé
-- Fichiers sources : `f:\ModPeraspera\Documentation\Hardpoint\class\Event\gev\`
+- [Events Reference](Per-Aspera-Events-Reference.md) - User guide for events
+- [YAML Modding Guide](YAML-Modding-Guide.md) - YAML syntax and examples
+- [BepInEx Guide](BepInEx-Modding-Guide.md) - Advanced C# modding
+- Source files: `f:\ModPeraspera\Documentation\Hardpoint\class\Event\gev\`
