@@ -164,12 +164,6 @@ Per Aspera is a Mars terraforming strategy game where you build colonies and tra
 | 1.1.x | Latest | 6.0.0-be.752+ | 6.0+ |
 | 1.0.x | 1.4.x | 6.0.0-be.700+ | 6.0+ |
 
-### Community Metrics
-- **Active Developers**: 50+ international contributors
-- **Published Mods**: 200+ on Steam Workshop
-- **Languages Supported**: English, French, German, Spanish, Japanese
-- **Discord Members**: 1,500+ active modders
-
 ## 🎨 Quick Start Examples
 
 ### Climate Monitoring Mod
@@ -209,7 +203,7 @@ Ready to start your Mars terraforming modding journey?
 1. **🚀 [Install the SDK](Installation-Setup)** - Set up your development environment
 2. **📚 [Read the Tutorial](First-Mod-Tutorial)** - Create your first mod in 30 minutes  
 3. **🌍 [Join Discord](https://discord.gg/peraspera-modding)** - Connect with the international community
-4. **📦 [Publish on Workshop](https://steamcommunity.com/workshop/browse/?appid=944290)** - Share your creation
+4. **📦 [Publish on Workshop](https://steamcommunity.com/workshop/browse/?appid=803050)** - Share your creation
 
 ---
 
@@ -217,5 +211,4 @@ Ready to start your Mars terraforming modding journey?
 > 
 > *Building the future of Mars, one mod at a time.*
 
-**Wiki maintained by the PerAsperaMods international community** 🌟  
-*Available in: English • Français • Deutsch • Español • 日本語*
+**Wiki maintained by the PerAsperaMods community** 🌟  
