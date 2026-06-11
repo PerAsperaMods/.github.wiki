@@ -143,12 +143,12 @@ Per Aspera is a Mars terraforming strategy game where you build colonies and tra
 
 | Resource | Description | Link |
 |----------|-------------|------|
-| **🎮 Steam Workshop** | Official mod distribution platform | [Browse Mods](https://steamcommunity.com/workshop/browse/?appid=944290) |
+| **🎮 Steam Workshop** | Official mod distribution platform | [Browse Mods](https://steamcommunity.com/workshop/browse/?appid=803050) |
 | **📦 NuGet Packages** | SDK packages for development | [PerAspera.ModSDK](https://www.nuget.org/packages/PerAspera.ModSDK) |
 | **🐙 GitHub Organization** | Source code and repositories | [PerAsperaMods](https://github.com/PerAsperaMods) |
 | **📖 Game Wiki** | Official game information | [Per Aspera Wiki](https://per-aspera.fandom.com/) |
-| **💬 Discord** | International modding community | [Join Server](https://discord.gg/peraspera-modding) |
-| **🎯 Reddit** | Community discussions | [r/PerAspera](https://reddit.com/r/PerAspera) |
+| **💬 Discord** | International modding community | [Join Server](https://discord.gg/wsyVRtccsS) |
+| **🎯 Reddit** | Community discussions | [r/PerAspera](https://reddit.com/r/PerAsperaGame) |
 
 ## 📈 Framework Status
 
